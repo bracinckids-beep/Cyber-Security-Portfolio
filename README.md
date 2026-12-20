@@ -1,4 +1,4 @@
-# Cybersecurity Portfolio | SOC & SIEM
+# Cybersecurity Portfolio | SOC & SIEM SPECIALIST
 
 Hands-on cybersecurity training projects focused on defensive monitoring, authentication analysis, detection engineering and incident triage.
 
