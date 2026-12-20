@@ -1,0 +1,11 @@
+# Keep private material outside version control
+private-lab-evidence/
+Cybersecurity_Screenshots_Private.zip
+*.env
+.env*
+*.pem
+*.key
+*.log
+__pycache__/
+.DS_Store
+Thumbs.db
