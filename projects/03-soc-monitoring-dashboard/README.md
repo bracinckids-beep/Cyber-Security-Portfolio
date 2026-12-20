@@ -45,3 +45,6 @@ Separate [severity-classification.spl](queries/severity-classification.spl) and 
 Prioritize 192.168.1.10 for further investigation under this lab threshold while continuing to monitor 192.168.1.20. Check for the same target account, timing, other login evidence and subsequent activity before confirming an incident.
 
 See [dashboard metrics](results/dashboard-metrics.csv), [source counts](results/source-counts.csv) and [evidence guide](../../evidence/README.md). The original dashboard image is retained privately; cropped, privacy-reviewed evidence can be added later.
+## Dashboard Screenshot
+
+![SOC Security Monitoring Dashboard](../../evidence/dashboard-final-png.png)
