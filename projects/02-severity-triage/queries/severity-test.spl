@@ -1,0 +1,5 @@
+| makeresults count=15
+| eval status="Failed Login", src_ip="192.168.1.25"
+| stats count by src_ip status
+| eval severity=case(count>=25,"High",count>=10,"Medium",true(),"Low")
+| table src_ip status count severity

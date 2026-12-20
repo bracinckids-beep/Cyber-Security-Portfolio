@@ -1,0 +1,5 @@
+metric,value,unit
+Total failed login attempts,100,events
+High-severity failed login attempts,75,events
+IPs requiring escalation,1,unique source IPs
+High-severity failed login percentage,75,percent

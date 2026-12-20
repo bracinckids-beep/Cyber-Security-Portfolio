@@ -1,0 +1,5 @@
+src_ip,failed_attempts,severity,escalation_criterion_met
+192.168.1.10,45,High,true
+192.168.1.20,30,High,false
+192.168.1.30,15,Medium,false
+192.168.1.40,10,Medium,false

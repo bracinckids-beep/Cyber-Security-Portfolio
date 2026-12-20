@@ -1,0 +1,7 @@
+| makeresults count=100
+| streamstats count as event_id
+| eval src_ip=case(event_id<=45,"192.168.1.10",event_id<=75,"192.168.1.20",event_id<=90,"192.168.1.30",true(),"192.168.1.40")
+| stats count by src_ip
+| stats sum(count) as total_attempts sum(eval(if(count>=25,count,0))) as high_attempts
+| eval percentage=round((high_attempts/total_attempts)*100,2)
+| table percentage

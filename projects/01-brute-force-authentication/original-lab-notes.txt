@@ -1,0 +1,30 @@
+CYBERSECURITY PORTFOLIO — PROJECT 01
+Brute-Force Attack Detection Using Splunk
+Date: December 12, 2026
+Environment: Splunk Cloud | Simulated authentication data
+
+QUERY 1 — Generate simulated authentication events
+Status: Successfully executed (35 results)
+
+| makeresults count=35
+| streamstats count as attempt
+| eval user="admin"
+| eval src_ip="192.0.2.15"
+| eval action=if(attempt=35,"success","failure")
+| eval _time=now()-(35-attempt)*10
+| table _time attempt user src_ip action
+
+Findings: 34 failed login attempts followed by one successful login.
+This simulated pattern suggests possible brute-force activity, not confirmed compromise.
+
+QUERY 2 — Count and group authentication events
+Status: Assigned; execution not yet verified
+
+| makeresults count=35
+| streamstats count as attempt
+| eval user="admin", src_ip="192.0.2.15"
+| eval action=if(attempt=35,"success","failure")
+| stats count by user src_ip action
+
+Expected results: failure = 34; success = 1.
+Purpose: Summarize authentication events by user, source IP and action.

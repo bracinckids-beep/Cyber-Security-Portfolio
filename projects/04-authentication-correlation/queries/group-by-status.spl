@@ -1,0 +1,6 @@
+| makeresults count=100
+| streamstats count as event_id
+| eval src_ip=case(event_id<=45,"192.168.1.10",event_id<=75,"192.168.1.20",event_id<=90,"192.168.1.30",true(),"192.168.1.40")
+| eval status=if(event_id<=70,"Failed","Success")
+| stats count by src_ip status
+| sort src_ip

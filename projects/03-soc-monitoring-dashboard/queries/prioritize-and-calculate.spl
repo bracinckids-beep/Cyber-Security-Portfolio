@@ -1,0 +1,11 @@
+| makeresults count=100
+| streamstats count as event_id
+| eval src_ip=case(event_id<=45,"192.168.1.10",event_id<=75,"192.168.1.20",event_id<=90,"192.168.1.30",true(),"192.168.1.40")
+| eval status="Failed Login"
+| stats count by src_ip
+| eval severity=case(count>=25,"High",count>=10,"Medium",true(),"Low")
+| where severity="High"
+| eval action=if(count>=40,"Escalate","Monitor")
+| eventstats sum(count) as total
+| eval percentage=round((count/total)*100,2)
+| sort -count

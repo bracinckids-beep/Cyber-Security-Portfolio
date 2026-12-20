@@ -1,0 +1,4 @@
+failures_ip_1,failures_ip_2,expected_qualifying_rows,expected_alert,status
+15,0,0,No,Not run
+20,0,1,Yes,Not run
+25,25,2,Yes (one per search),Not run

@@ -1,0 +1,7 @@
+| makeresults count=35
+| streamstats count as attempt
+| eval user="admin"
+| eval src_ip="192.0.2.15"
+| eval action=if(attempt=35,"success","failure")
+| eval _time=now()-(35-attempt)*10
+| table _time attempt user src_ip action

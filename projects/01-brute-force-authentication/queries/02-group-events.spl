@@ -1,0 +1,5 @@
+| makeresults count=35
+| streamstats count as attempt
+| eval user="admin", src_ip="192.0.2.15"
+| eval action=if(attempt=35,"success","failure")
+| stats count by user src_ip action

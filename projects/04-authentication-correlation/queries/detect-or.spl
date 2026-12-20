@@ -1,0 +1,7 @@
+| makeresults count=100
+| streamstats count as event_id
+| eval src_ip=case(event_id<=45,"192.168.1.10",event_id<=75,"192.168.1.20",event_id<=90,"192.168.1.30",true(),"192.168.1.40")
+| eval status=if(event_id<=70,"Failed","Success")
+| stats count(eval(status="Failed")) as failed_attempts count(eval(status="Success")) as successful_attempts by src_ip
+| eval threat=if(failed_attempts>=20 OR successful_attempts>0,"Potential Brute Force","Monitor")
+| table src_ip failed_attempts successful_attempts threat

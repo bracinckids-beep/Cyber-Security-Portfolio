@@ -1,0 +1,10 @@
+| makeresults count=100
+| streamstats count as event_id
+| eval _time=now()-(event_id*60)
+| eval src_ip=if(event_id<=50,"192.168.1.10","192.168.1.20")
+| eval status=if(event_id<=70,"Failed","Success")
+| where _time>=relative_time(now(),"-30m")
+| search status="Failed"
+| stats count as failed_attempts by src_ip
+| where failed_attempts>=20
+| eval severity="High"
