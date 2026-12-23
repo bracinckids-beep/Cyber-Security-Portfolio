@@ -26,3 +26,8 @@ The event count indicates the volume of activity, while the result-row count ind
 ## Additional tests (not yet executed)
 
 Boundary cases: 9 → Low; 10 → Medium; 24 → Medium; 25 → High. See [expected-boundary-tests.csv](results/expected-boundary-tests.csv).
+## Severity Triage Screenshot
+
+![Splunk Severity Triage](../../evidence/03-2026-12-14-IMG_004908BE-55D5-4B80-802A-223DCFD84405.webp)
+
+This lab demonstrates high-severity threat filtering, incident prioritization, and escalation decisions using simulated authentication events in Splunk.
