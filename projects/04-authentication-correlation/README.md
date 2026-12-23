@@ -40,3 +40,5 @@ A high proportion of failed logins signals a need to investigate, not proof of a
 Add a target user field, define an appropriate time window, verify chronology and look for related post-authentication activity. In production, validate thresholds with baseline activity and investigate other telemetry before escalation.
 
 [Structured findings](results/authentication-summary.csv) are reconstructed from logged exercise values and are not raw Splunk exports.
+![Authentication Correlation](../../evidence/Screenshot%202026-12-22%20211529.png)
+**Evidence note:** This screenshot shows a reproduced lab using 100 simulated authentication events across three source IP addresses instead of the original four. The detection logic remains consistent.
