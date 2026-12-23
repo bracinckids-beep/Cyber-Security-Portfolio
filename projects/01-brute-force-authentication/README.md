@@ -26,3 +26,8 @@ Check the account, source reputation and authentication time window, MFA results
 ## Limitations
 
 This exercise uses generated events, not production data. The grouping query is an expected-output reproduction, not an independently verified result.
+## Brute-Force Authentication Screenshot
+
+![Splunk Brute-Force Authentication](../../evidence/brute-force-authentication.png.webp)
+
+This lab demonstrates 35 simulated authentication events, with 34 failed login attempts followed by one successful login.
