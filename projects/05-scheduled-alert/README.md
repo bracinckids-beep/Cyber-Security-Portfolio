@@ -33,3 +33,8 @@ An older lab alert named **High Severity Failed Login Detection - Lab** was visi
 - For a production rule, use authorized real authentication logs, baseline thresholds, account-level correlation, and appropriate throttling and escalation workflows.
 
 See [draft triage note](triage-note.md) and [test cases](results/expected-alert-tests.csv). Test cases are predictions, not executed tests.
+## Scheduled Alert Screenshot
+
+![Splunk Triggered Alerts](../../evidence/scheduled-alert-evidence.webp)
+
+This screenshot demonstrates scheduled high-severity failed login alerts in Splunk Cloud, with 24 triggered alert records in a simulated training environment.
